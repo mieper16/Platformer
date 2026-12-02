@@ -4,7 +4,7 @@ using UnityEngine;
 public class Player : MonoBehaviour
 {
     public float movespeed = 5f;
-    public float jumpforce = 10f;
+    public float jumpForce = 10f;
     private Rigidbody2D rb;
     void Start()
     {
@@ -16,6 +16,9 @@ public class Player : MonoBehaviour
         float moveinput = Input.GetAxis("Horizontal");
         rb.linearVelocity = new Vector2(moveinput * movespeed, rb.linearVelocity.y);
 
-        if (Input.GetKeyDown(KeyCode.Pause));
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
+        }
     }
 }
